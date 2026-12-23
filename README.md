@@ -33,6 +33,24 @@ Add the following dependency to your `pom.xml` file:
 </dependency>
 ```
 
+### ⚠️ `carsxe-api` is deprecated
+
+The old Maven artifact `io.github.carsxe:carsxe-api` (versions `1.0.0` to `1.0.2`) is **deprecated** and gets no more updates. It is still on Maven Central only because published artifacts cannot be deleted. Use `io.github.carsxe:carsxe` instead.
+
+To migrate, change the `artifactId` and `version` in your `pom.xml`:
+
+```diff
+ <dependency>
+   <groupId>io.github.carsxe</groupId>
+-  <artifactId>carsxe-api</artifactId>
+-  <version>1.0.2</version>
++  <artifactId>carsxe</artifactId>
++  <version>2.0.0</version>
+ </dependency>
+```
+
+The Java package and class name (`io.github.carsxe.CarsXE`) are the same, so your imports do not change. Do not keep both artifacts in one project, because they contain the same class.
+
 ---
 
 ## 🛠️ Configuration
