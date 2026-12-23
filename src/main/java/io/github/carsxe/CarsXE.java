@@ -213,36 +213,4 @@ public class CarsXE {
         String url = buildUrl("v1/ymm-options", params);
         return fetch(url);
     }
-
-    // ownershipVin: GET /v1/ownership/vin
-    // Required: vin
-    // Optional: include (demographics,emails,phones,vehicle_history)
-    public Map<String, Object> ownershipVin(Map<String, String> params) throws Exception {
-        String url = buildUrl("v1/ownership/vin", params);
-        return fetch(url);
-    }
-
-    // ownershipPerson: GET /v1/ownership/person
-    // Required: first_name, last_name, address, zip
-    // Optional: include
-    public Map<String, Object> ownershipPerson(Map<String, String> params) throws Exception {
-        String url = buildUrl("v1/ownership/person", params);
-        return fetch(url);
-    }
-
-    // ownershipAddress: GET /v1/ownership/address
-    // Required: address, zip
-    // Optional: include, variant (legacy)
-    public Map<String, Object> ownershipAddress(Map<String, String> params) throws Exception {
-        String url = buildUrl("v1/ownership/address", params);
-        return fetch(url);
-    }
-
-    // ownershipZip: GET /v1/ownership/zip
-    // Required: zip
-    // Optional: gender, min_age, max_age, income, page, limit, include, variant
-    public Map<String, Object> ownershipZip(Map<String, String> params) throws Exception {
-        String url = buildUrl("v1/ownership/zip", params);
-        return fetch(url);
-    }
 }

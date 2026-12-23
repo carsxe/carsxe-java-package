@@ -29,7 +29,7 @@ Add the following dependency to your `pom.xml` file:
 <dependency>
   <groupId>io.github.carsxe</groupId>
   <artifactId>carsxe</artifactId>
-  <version>1.4.0</version>
+  <version>2.0.0</version>
 </dependency>
 ```
 
@@ -45,7 +45,7 @@ To migrate, change the `artifactId` and `version` in your `pom.xml`:
 -  <artifactId>carsxe-api</artifactId>
 -  <version>1.0.2</version>
 +  <artifactId>carsxe</artifactId>
-+  <version>1.4.0</version>
++  <version>2.0.0</version>
  </dependency>
 ```
 
@@ -257,60 +257,6 @@ Map<String, Object> options = carsxe.ymmOptions(params);
 System.out.println(options);
 ```
 
-### Ownership by VIN
-
-Enterprise only. Required: `vin` — Optional: `include` (`demographics`, `emails`, `phones`, `vehicle_history`)
-
-```java
-Map<String, String> params = new HashMap<>();
-params.put("vin", "1FT8X3BT0BEA61538");
-
-Map<String, Object> ownership = carsxe.ownershipVin(params);
-System.out.println(ownership);
-```
-
-### Ownership by Person
-
-Enterprise only. Required: `first_name`, `last_name`, `address`, `zip` — Optional: `include`
-
-```java
-Map<String, String> params = new HashMap<>();
-params.put("first_name", "John");
-params.put("last_name", "Sample");
-params.put("address", "123 Example St");
-params.put("zip", "90210");
-
-Map<String, Object> person = carsxe.ownershipPerson(params);
-System.out.println(person);
-```
-
-### Ownership by Address
-
-Enterprise only. Required: `address`, `zip` — Optional: `include`
-
-```java
-Map<String, String> params = new HashMap<>();
-params.put("address", "123 Example St");
-params.put("zip", "90210");
-
-Map<String, Object> residents = carsxe.ownershipAddress(params);
-System.out.println(residents);
-```
-
-### Ownership by ZIP
-
-Enterprise only. Required: `zip` — Optional: `gender`, `min_age`, `max_age`, `income`, `page`, `limit`, `include`
-
-```java
-Map<String, String> params = new HashMap<>();
-params.put("zip", "90210");
-params.put("gender", "f");
-params.put("min_age", "45");
-
-Map<String, Object> zipSearch = carsxe.ownershipZip(params);
-System.out.println(zipSearch);
-```
-
 ---
 
 ## 📋 Endpoints
@@ -335,9 +281,5 @@ Here is the list of supported endpoints:
 - `recallsBatchResults` – Fetch recall batch results as JSON ([Vehicle Recalls](https://carsxe.com/vehicle-recalls))
 - `recallsBatchDownload` – Download recall batch results as CSV ([Vehicle Recalls](https://carsxe.com/vehicle-recalls))
 - `ymmOptions` – List years, makes, models, trims, or variants for dropdowns
-- `ownershipVin` – Look up registered owner(s) by VIN (Enterprise)
-- `ownershipPerson` – Resolve contact info by name and address (Enterprise)
-- `ownershipAddress` – Find residents at a street address (Enterprise)
-- `ownershipZip` – Search people in a ZIP code with optional filters (Enterprise)
 
 Refer to the [CarsXE API Documentation](https://docs.carsxe.com) for more details about parameters and response formats.
