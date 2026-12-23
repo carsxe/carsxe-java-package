@@ -5,11 +5,13 @@
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>io.github.carsxe</groupId>
+  <!-- This artifact replaces io.github.carsxe:carsxe-api (1.0.0 to 1.0.2), which is deprecated.
+       Do not publish new code under the old carsxe-api artifactId. -->
   <artifactId>carsxe</artifactId>
   <version>1.4.0</version>
 
   <name>carsxe</name>
-  <description>A powerful, easy-to-use API for vehicle data including specs, market value, license plate decoding, and more.</description>
+  <description>A powerful, easy-to-use API for vehicle data including specs, market value, license plate decoding, and more. Replaces the deprecated io.github.carsxe:carsxe-api artifact.</description>
   <url>https://carsxe.com</url>
 
   <licenses>
