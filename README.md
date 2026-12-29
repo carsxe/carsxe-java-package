@@ -71,6 +71,12 @@ Replace `YOUR_API_KEY` with your own CarsXE API key. You can get your API key by
 
 The CarsXE Java library provides methods corresponding to multiple endpoints. Below are examples for **all available products**:
 
+The examples use `Map`, `HashMap` and `List`, so add this import at the top of your file:
+
+```java
+import java.util.*;
+```
+
 ### [VIN Specifications](https://carsxe.com/vehicle-specifications)
 
 ```java
