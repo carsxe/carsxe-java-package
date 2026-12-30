@@ -65,6 +65,20 @@ CarsXE carsxe = new CarsXE("YOUR_API_KEY");
 
 Replace `YOUR_API_KEY` with your own CarsXE API key. You can get your API key by signing up at [CarsXE](https://carsxe.com).
 
+### Timeouts
+
+> **Version note:** These timeouts need the next `carsxe` release after 2.0.1. Version 2.0.1 and earlier have no time limit.
+
+By default the client waits up to 1 minute to connect and up to 10 minutes for data, because some calls are slow. To change this, pass your own timeouts: first connect, then read. `Duration.ZERO` means no limit.
+
+```java
+import java.time.Duration;
+
+CarsXE carsxe = new CarsXE("YOUR_API_KEY", Duration.ofSeconds(10), Duration.ofMinutes(2));
+```
+
+A call that takes too long throws a `java.net.SocketTimeoutException`.
+
 ---
 
 ## 📖 Usage
@@ -263,6 +277,170 @@ Map<String, Object> options = carsxe.ymmOptions(params);
 System.out.println(options);
 ```
 
+> **Version note:** The 14 methods below, from `recallsCampaigns` to `watchlistEvents`, need the next `carsxe` release after 2.0.1. They are not in 2.0.1 and earlier, so code that calls them does not compile there. They throw an `IllegalArgumentException` when a required parameter is missing.
+
+### [Recall Campaign](https://carsxe.com/recalls-campaigns)
+
+`GET /v1/recalls-campaigns`. Required: `make`, `code`
+
+```java
+Map<String, String> params = new HashMap<>();
+params.put("make", "volkswagen");
+params.put("code", "37M2");
+
+Map<String, Object> campaign = carsxe.recallsCampaigns(params);
+System.out.println(campaign);
+```
+
+### [Bulk Campaign Lookup](https://carsxe.com/recalls-campaigns)
+
+`POST /v1/recalls-campaigns/bulk`. Required: `make`, `codes` (list of 1 to 100 codes for that make)
+
+```java
+Map<String, Object> body = new HashMap<>();
+body.put("make", "volkswagen");
+body.put("codes", List.of("37M2", "37M3"));
+
+Map<String, Object> campaigns = carsxe.recallsCampaignsBulk(body);
+System.out.println(campaigns);
+```
+
+### Vehicle Dimensions
+
+`GET /v1/vehicle/dimensions`. Get measurements, parking category and weight class. Send exactly one set: `vin`; `plate` and `state` (US); or `year`, `make`, `model` and `trim`
+
+```java
+Map<String, String> params = new HashMap<>();
+params.put("vin", "3TMKB5FNXRM012539");
+
+Map<String, Object> dimensions = carsxe.vehicleDimensions(params);
+System.out.println(dimensions);
+```
+
+### Vehicle Classify
+
+`POST /v1/vehicle/classify`. Get the same dimensions data from a photo of one US plate. Required: `imageUrl` (public image URL)
+
+```java
+String imageUrl = "https://example.com/us-plate.jpg";
+
+Map<String, Object> classified = carsxe.vehicleClassify(imageUrl);
+System.out.println(classified);
+```
+
+### [Vehicle Total Cost of Ownership](https://carsxe.com/vehicle-tco)
+
+`GET /v1/vehicle/tco`. Available on request. Required: `vin`, `zip`, `annual_miles`. Optional: `years`
+
+```java
+Map<String, String> params = new HashMap<>();
+params.put("vin", "4T1BF1FK6HU280187");
+params.put("zip", "20878");
+params.put("annual_miles", "12000");
+
+Map<String, Object> tco = carsxe.vehicleTco(params);
+System.out.println(tco);
+```
+
+### Collateral Score
+
+`POST /v1/vehicle/collateral-score`. Score vehicle collateral risk for lenders. Available on request. Required: `vin`, `mileage` (integer), `zip` (string, to keep leading zeros). Optional: `loan_term_months` (integer)
+
+```java
+Map<String, Object> loan = new HashMap<>();
+loan.put("vin", "3TMKB5FNXRM012539");
+loan.put("mileage", 42000);
+loan.put("zip", "20878");
+loan.put("loan_term_months", 48);
+
+Map<String, Object> score = carsxe.collateralScore(loan);
+System.out.println(score);
+```
+
+### Collateral Score Batch
+
+Available on request.
+
+- `POST /v1/vehicle/collateral-score/batch`. Required: `vehicles` (list of 1 to 500 maps with the `collateralScore` parameters). Optional: `webhook_url`
+- `GET /v1/vehicle/collateral-score/batch`. Required: `batch_id`
+
+```java
+Map<String, Object> loan = new HashMap<>();
+loan.put("vin", "3TMKB5FNXRM012539");
+loan.put("mileage", 42000);
+loan.put("zip", "20878");
+
+Map<String, Object> body = new HashMap<>();
+body.put("vehicles", List.of(loan));
+
+Map<String, Object> scoreBatch = carsxe.collateralScoreBatchSubmit(body);
+System.out.println(scoreBatch);
+
+Map<String, String> batchParams = new HashMap<>();
+batchParams.put("batch_id", (String) scoreBatch.get("batch_id"));
+
+Map<String, Object> scoreResults = carsxe.collateralScoreBatchStatus(batchParams);
+System.out.println(scoreResults);
+```
+
+### VIN Watchlist: Register
+
+`POST /v1/watchlist/register`. Monitor 1 to 25 VINs and get webhooks for recall and value changes. VIN Watchlist requires credit billing. Store the `webhook_secret` returned for each VIN. You need it to verify webhooks.
+
+Required: `vins`, `events` (list of `recall_new`, `recall_remedy_available`, `value_shift`), `webhook_url`. Optional: `value_alert` (map with `interval_days`, `threshold_percent`, `comparison_days`; only with `value_shift`), `metadata` (map)
+
+```java
+Map<String, Object> body = new HashMap<>();
+body.put("vins", List.of("1HGCV1F34LA000001"));
+body.put("events", List.of("recall_new", "recall_remedy_available", "value_shift"));
+body.put("webhook_url", "https://example.com/webhooks/carsxe-watchlist");
+body.put("value_alert", Map.of("interval_days", 7, "threshold_percent", 8, "comparison_days", 30));
+
+Map<String, Object> registered = carsxe.watchlistRegister(body);
+System.out.println(registered);
+```
+
+### VIN Watchlist: Unregister
+
+`DELETE /v1/watchlist/unregister`. Required: `vins` (list of 1 to 25 VINs)
+
+```java
+Map<String, Object> unregistered = carsxe.watchlistUnregister(Map.of("vins", List.of("1HGCV1F34LA000001")));
+System.out.println(unregistered);
+```
+
+### VIN Watchlist: List and Dashboard
+
+- `GET /v1/watchlist`. Optional: `limit`, `cursor` (the `next_cursor` of the previous page)
+- `GET /v1/watchlist/dashboard`. No parameters
+
+```java
+Map<String, String> params = new HashMap<>();
+params.put("limit", "25");
+
+Map<String, Object> watched = carsxe.watchlist(params); // or carsxe.watchlist()
+System.out.println(watched);
+
+Map<String, Object> fleet = carsxe.watchlistDashboard();
+System.out.println(fleet);
+```
+
+### VIN Watchlist: Test and Events
+
+- `POST /v1/watchlist/test`. Send a test webhook event. Required: `vin` (a registered VIN)
+- `GET /v1/watchlist/events`. List webhook events and delivery status. Optional: `limit`, `cursor` (the `next_cursor` of the previous page)
+
+```java
+Map<String, Object> test = carsxe.watchlistTest(Map.of("vin", "1HGCV1F34LA000001"));
+System.out.println(test);
+
+Map<String, String> params = new HashMap<>();
+params.put("limit", "25");
+
+Map<String, Object> events = carsxe.watchlistEvents(params); // or carsxe.watchlistEvents()
+System.out.println(events);
+```
+
 ---
 
 ## 📋 Endpoints
@@ -287,5 +465,22 @@ Here is the list of supported endpoints:
 - `recallsBatchResults` – Fetch recall batch results as JSON ([Vehicle Recalls](https://carsxe.com/vehicle-recalls))
 - `recallsBatchDownload` – Download recall batch results as CSV ([Vehicle Recalls](https://carsxe.com/vehicle-recalls))
 - `ymmOptions` – List years, makes, models, trims, or variants for dropdowns
+
+These need the next release after 2.0.1:
+
+- `recallsCampaigns` – Look up a manufacturer recall campaign code ([Recall Campaigns](https://carsxe.com/recalls-campaigns))
+- `recallsCampaignsBulk` – Look up 1 to 100 campaign codes for one make ([Recall Campaigns](https://carsxe.com/recalls-campaigns))
+- `vehicleDimensions` – Get measurements, parking category, and weight class
+- `vehicleClassify` – Get the same dimensions data from a photo of one US plate
+- `vehicleTco` – Project the total cost of ownership ([Vehicle TCO](https://carsxe.com/vehicle-tco))
+- `collateralScore` – Score vehicle collateral risk for lenders
+- `collateralScoreBatchSubmit` – Score 1 to 500 vehicles in one batch
+- `collateralScoreBatchStatus` – Get batch progress and results by `batch_id`
+- `watchlistRegister` – Monitor 1 to 25 VINs and get webhooks
+- `watchlistUnregister` – Stop monitoring 1 to 25 VINs
+- `watchlist` – List monitored VINs
+- `watchlistDashboard` – Get a summary of the monitored fleet
+- `watchlistTest` – Send a test webhook event for a registered VIN
+- `watchlistEvents` – List webhook events and delivery status
 
 Refer to the [CarsXE API Documentation](https://docs.carsxe.com) for more details about parameters and response formats.
