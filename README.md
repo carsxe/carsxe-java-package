@@ -401,7 +401,9 @@ System.out.println(scoreResults);
 
 ### VIN Watchlist: Register
 
-`POST /v1/watchlist/register`. Monitor 1 to 25 VINs and get webhooks for recall and value changes. VIN Watchlist requires credit billing. Store the `webhook_secret` returned for each VIN. You need it to verify webhooks.
+> **Note:** VIN Watchlist endpoints work only when VIN Watchlist is available (otherwise they return 404), and your account must be on credit billing (otherwise 403).
+
+`POST /v1/watchlist/register`. Monitor 1 to 25 VINs and get webhooks for recall and value changes. Store the `webhook_secret` returned for each VIN. You need it to verify webhooks.
 
 Required: `vins`, `events` (list of `recall_new`, `recall_remedy_available`, `value_shift`), `webhook_url`. Optional: `value_alert` (map with `interval_days`, `threshold_percent`, `comparison_days`; only with `value_shift`), `metadata` (map)
 
