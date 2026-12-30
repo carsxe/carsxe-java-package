@@ -120,6 +120,23 @@ public class EndpointsTest {
     }
 
     @Test
+    public void marketvalue() throws Exception {
+        Map<String, String> params = Map.of("vin", "VIN", "state", "CA");
+        assertGet("/v2/marketvalue", params, () -> client.marketvalue(params));
+    }
+
+    @Test
+    public void marketvalueV1() throws Exception {
+        assertGet("/marketvalue", Map.of("vin", "VIN"), () -> client.marketvalueV1(Map.of("vin", "VIN")));
+        // The API can answer with JSON when XML was requested. It ignores the case of format.
+        for (String format : List.of("json", "xml", "XML")) {
+            Map<String, String> params = Map.of("vin", "VIN", "format", format);
+            assertGet("/marketvalue", params, () -> client.marketvalueV1(params));
+        }
+        assertRequired(p -> client.marketvalueV1(strings(p)), "vin");
+    }
+
+    @Test
     public void recallsCampaigns() throws Exception {
         Map<String, String> params = Map.of("make", "land rover", "code", "37M2");
         assertGet("/v1/recalls-campaigns", params, () -> client.recallsCampaigns(params));

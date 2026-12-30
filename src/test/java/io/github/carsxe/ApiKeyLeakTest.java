@@ -36,11 +36,12 @@ public class ApiKeyLeakTest {
     }
 
     private static final Call GET = client -> client.recalls(Map.of("vin", "VIN"));
+    private static final Call GET_V1 = client -> client.marketvalueV1(Map.of("vin", "VIN"));
     private static final Call POST = client -> client.watchlistTest(Map.of("vin", "VIN"));
     private static final Call DELETE = client -> client.watchlistUnregister(Map.of("vins", List.of("VIN")));
     private static final Call TEXT = client -> client.recallsBatchDownload(Map.of("batchId", "b1"));
-    private static final List<Call> JSON_CALLS = List.of(GET, POST, DELETE);
-    private static final List<Call> ALL_CALLS = List.of(GET, POST, DELETE, TEXT);
+    private static final List<Call> JSON_CALLS = List.of(GET, GET_V1, POST, DELETE);
+    private static final List<Call> ALL_CALLS = List.of(GET, GET_V1, POST, DELETE, TEXT);
 
     private interface Handler {
         /** @param key the API key from the request, decoded */

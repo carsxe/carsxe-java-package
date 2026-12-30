@@ -215,6 +215,15 @@ public class CarsXE {
         return fetch(url);
     }
 
+    // marketvalueV1: GET /marketvalue. Legacy v1 endpoint, use marketvalue (v2) for new code.
+    // Required: vin
+    // Optional: format (keep the default, json, because this method parses JSON)
+    public Map<String, Object> marketvalueV1(Map<String, String> params) throws Exception {
+        require(params, "vin");
+        String url = buildUrl("marketvalue", params);
+        return fetch(url);
+    }
+
     public Map<String, Object> history(Map<String, String> params) throws Exception {
         String url = buildUrl("history", params);
         return fetch(url);

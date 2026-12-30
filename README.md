@@ -116,6 +116,22 @@ Map<String, Object> marketValue = carsxe.marketvalue(params);
 System.out.println(marketValue);
 ```
 
+### Legacy Market Value (v1)
+
+This is the legacy v1 endpoint (`GET /marketvalue`). It still works for existing integrations. For new code, use `marketvalue` (v2), which also supports `state`, `mileage` and `condition`.
+
+> **Version note:** `marketvalueV1` needs the next `carsxe` release after 2.0.1. It is not in 2.0.1 and earlier, so code that calls it does not compile there.
+
+Required: `vin` — Optional: `format` (keep the default, `json`. This SDK parses JSON, so `xml` fails)
+
+```java
+Map<String, String> params = new HashMap<>();
+params.put("vin", "WBAFR7C57CC811956");
+
+Map<String, Object> marketValueV1 = carsxe.marketvalueV1(params);
+System.out.println(marketValueV1);
+```
+
 ### [Vehicle History](https://carsxe.com/vehicle-history)
 
 ```java
@@ -468,6 +484,7 @@ Here is the list of supported endpoints:
 
 These need the next release after 2.0.1:
 
+- `marketvalueV1` – Legacy v1 market value (optional: `format`). Use `marketvalue` (v2) for new code
 - `recallsCampaigns` – Look up a manufacturer recall campaign code ([Recall Campaigns](https://carsxe.com/recalls-campaigns))
 - `recallsCampaignsBulk` – Look up 1 to 100 campaign codes for one make ([Recall Campaigns](https://carsxe.com/recalls-campaigns))
 - `vehicleDimensions` – Get measurements, parking category, and weight class
