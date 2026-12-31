@@ -29,13 +29,15 @@ Add the following dependency to your `pom.xml` file:
 <dependency>
   <groupId>io.github.carsxe</groupId>
   <artifactId>carsxe</artifactId>
-  <version>2.0.1</version>
+  <version>LATEST_VERSION</version>
 </dependency>
 ```
 
+Replace `LATEST_VERSION` with the newest release on [Maven Central](https://central.sonatype.com/artifact/io.github.carsxe/carsxe).
+
 ### ⚠️ `carsxe-api` is deprecated
 
-The old Maven artifact `io.github.carsxe:carsxe-api` (versions `1.0.0` to `1.0.2`) is **deprecated** and gets no more updates. It is still on Maven Central only because published artifacts cannot be deleted. Use `io.github.carsxe:carsxe` instead.
+The old Maven artifact `io.github.carsxe:carsxe-api` is **deprecated** and gets no more updates. It is still on Maven Central only because published artifacts cannot be deleted. Use `io.github.carsxe:carsxe` instead.
 
 To migrate, change the `artifactId` and `version` in your `pom.xml`:
 
@@ -43,9 +45,9 @@ To migrate, change the `artifactId` and `version` in your `pom.xml`:
  <dependency>
    <groupId>io.github.carsxe</groupId>
 -  <artifactId>carsxe-api</artifactId>
--  <version>1.0.2</version>
+-  <version>OLD_VERSION</version>
 +  <artifactId>carsxe</artifactId>
-+  <version>2.0.1</version>
++  <version>LATEST_VERSION</version>
  </dependency>
 ```
 
@@ -67,7 +69,7 @@ Replace `YOUR_API_KEY` with your own CarsXE API key. You can get your API key by
 
 ### Timeouts
 
-> **Version note:** These timeouts need the next `carsxe` release after 2.0.1. Version 2.0.1 and earlier have no time limit.
+> **Note:** These timeouts are not in every release. Older releases have no time limit.
 
 By default the client waits up to 1 minute to connect and up to 10 minutes for data, because some calls are slow. To change this, pass your own timeouts: first connect, then read. `Duration.ZERO` means no limit.
 
@@ -120,7 +122,7 @@ System.out.println(marketValue);
 
 This is the legacy v1 endpoint (`GET /marketvalue`). It still works for existing integrations. For new code, use `marketvalue` (v2), which also supports `state`, `mileage` and `condition`.
 
-> **Version note:** `marketvalueV1` needs the next `carsxe` release after 2.0.1. It is not in 2.0.1 and earlier, so code that calls it does not compile there.
+> **Note:** `marketvalueV1` is not in every release. In a release without it, code that calls it does not compile. To upgrade, use the newest release on [Maven Central](https://central.sonatype.com/artifact/io.github.carsxe/carsxe). If it is still missing, it is not published yet.
 
 Required: `vin` — Optional: `format` (keep the default, `json`. This SDK parses JSON, so `xml` fails)
 
@@ -293,7 +295,7 @@ Map<String, Object> options = carsxe.ymmOptions(params);
 System.out.println(options);
 ```
 
-> **Version note:** The 14 methods below, from `recallsCampaigns` to `watchlistEvents`, need the next `carsxe` release after 2.0.1. They are not in 2.0.1 and earlier, so code that calls them does not compile there. They throw an `IllegalArgumentException` when a required parameter is missing.
+> **Note:** The 14 methods below, from `recallsCampaigns` to `watchlistEvents`, are not in every release. In a release without them, code that calls them does not compile. To upgrade, use the newest release on [Maven Central](https://central.sonatype.com/artifact/io.github.carsxe/carsxe). If they are still missing, they are not published yet. They throw an `IllegalArgumentException` when a required parameter is missing.
 
 ### [Recall Campaign](https://carsxe.com/recalls-campaigns)
 
@@ -484,7 +486,7 @@ Here is the list of supported endpoints:
 - `recallsBatchDownload` – Download recall batch results as CSV ([Vehicle Recalls](https://carsxe.com/vehicle-recalls))
 - `ymmOptions` – List years, makes, models, trims, or variants for dropdowns
 
-These need the next release after 2.0.1:
+These are not in every release:
 
 - `marketvalueV1` – Legacy v1 market value (optional: `format`). Use `marketvalue` (v2) for new code
 - `recallsCampaigns` – Look up a manufacturer recall campaign code ([Recall Campaigns](https://carsxe.com/recalls-campaigns))
