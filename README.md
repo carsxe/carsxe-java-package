@@ -471,7 +471,7 @@ Here is the list of supported endpoints:
 - `internationalVinDecoder` – Decode VIN with worldwide support ([International VIN Decoder](https://carsxe.com/international-vin-decoder))
 - `platedecoder` – Decode license plate info (plate, state, country) ([Vehicle Plate Decoder](https://carsxe.com/vehicle-plate-decoder))
 - `marketvalue` – Estimate vehicle market value based on VIN (optional: `state`, `mileage`, `condition`) ([Vehicle Market Value](https://carsxe.com/vehicle-market-value))
-- `history` – Retrieve vehicle history (ownership, accidents, etc.) ([Vehicle History](https://carsxe.com/vehicle-history))
+- `history` – Retrieve vehicle history (title records, accidents, etc.) ([Vehicle History](https://carsxe.com/vehicle-history))
 - `images` – Fetch images by make, model, year, trim ([Vehicle Images](https://carsxe.com/vehicle-images))
 - `recalls` – Get safety recall data for a VIN ([Vehicle Recalls](https://carsxe.com/vehicle-recalls))
 - `plateImageRecognition` – Read & decode plates from images ([Vehicle Plate Decoder](https://carsxe.com/vehicle-plate-decoder))
